@@ -1,0 +1,51 @@
+# Despertador de las demos de Streamlit
+# Cada 6 horas abre las dos apps con un navegador real y, si están dormidas,
+# pulsa el botón "Yes, get this app back up!" para despertarlas.
+
+name: Despertar apps de Streamlit
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # cada 6 horas (hora UTC)
+  workflow_dispatch:         # permite lanzarlo a mano desde la pestaña Actions
+
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Visitar y despertar las apps
+        run: |
+          python - <<'EOF'
+          from playwright.sync_api import sync_playwright
+
+          APPS = [
+              "https://calor-mayores-madrid.streamlit.app/",
+              "https://apartment-rent-predictor.streamlit.app/",
+          ]
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              for url in APPS:
+                  page.goto(url, wait_until="domcontentloaded", timeout=90_000)
+                  page.wait_for_timeout(10_000)
+                  boton = page.get_by_role("button", name="Yes, get this app back up!")
+                  if boton.count() > 0:
+                      boton.first.click()
+                      print(f"DESPERTADA  {url}")
+                      page.wait_for_timeout(60_000)  # deja tiempo a que arranque
+                  else:
+                      print(f"YA DESPIERTA {url}")
+              browser.close()
+          EOF
