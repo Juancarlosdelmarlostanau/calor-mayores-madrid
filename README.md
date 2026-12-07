@@ -1,8 +1,20 @@
-# Calor y mayores en Madrid
+# Calor y mayores en Madrid 
 
 En verano, Madrid no es igual de caliente para todos. Este proyecto mide cuánto calor soportan las residencias y los centros de mayores de Madrid, qué encuentran sus usuarios en 15 minutos andando y propone dónde plantar árboles primero.
 
-**Aplicación en línea:** [calor-mayores-madrid.streamlit.app](https://calor-mayores-madrid.streamlit.app/)
+[![Ver demo](https://img.shields.io/badge/Ver_demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://calor-mayores-madrid.streamlit.app/)
+
+![Aplicación: mapa de los centros de mayores por prioridad](img/app_resumen.png)
+
+## Resultados en 30 segundos
+
+- **439 centros de mayores** analizados en su entorno real de 15 minutos andando (isócronas sobre la red peatonal).
+- **Modelo de temperatura de superficie** (Gradient Boosting con 14 variables de forma urbana): **R² de 0,82 y error medio de 1,03 °C** en 5 distritos que el modelo no había visto.
+- **Índice de riesgo por calor** (marco del IPCC): 88 centros de prioridad alta, concentrados en el sur y el sureste de la ciudad.
+- **Plan de arbolado optimizado:** 50 zonas (el 1,8 % de las calles) llegan al entorno de 104 centros y 9.111 plazas, una selección 4,8 veces mejor que elegir zonas al azar.
+- **Aplicación interactiva** en Streamlit, pensada para un público no técnico.
+
+**Herramientas:** Python · pandas · GeoPandas · H3 · OSMnx · scikit-learn · XGBoost · SHAP · Google Earth Engine · Streamlit
 
 ## Objetivo
 
@@ -247,5 +259,8 @@ Cada script reproduce exactamente el resultado de su notebook: al final de cada 
 
 ## Autor
 
-**Juan Carlos Del Mar Lostanau**
-Arquitecto (Perú) con estudios de máster en Planeamiento Urbano, especialidad en Estudios Urbanos. Estudiante de Data Analytics en Ironhack, con interés en la aplicación de datos y Machine Learning al análisis espacial, el urbanismo y las ciudades inteligentes.
+**Juan Carlos Del Mar Lostanau** · Data Analyst
+
+Graduado en Arquitectura (Perú), con formación de máster en Planeamiento Urbano y Territorial (especialidad en Estudios Urbanos, Universidad Politécnica de Madrid) y Bootcamp de Data Analytics en Ironhack. Me interesa aplicar los datos y el machine learning al análisis espacial, el urbanismo y las ciudades inteligentes.
+
+[LinkedIn](https://www.linkedin.com/in/juan-carlos-del-mar-lostanau/) · [GitHub](https://github.com/Juancarlosdelmarlostanau)
